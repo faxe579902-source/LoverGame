@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<title>Love Letter — A Little Game for You</title>
+<style>
+:root{--pink:#ff6f9f;--rose:#e94f83;--ink:#422b3a;--muted:#927b88;--paper:#fffafd;--line:#f5dce7;--purple:#9b83d7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0,#ffe1ec,transparent 35%),radial-gradient(circle at 95% 20%,#eee5ff,transparent 30%),#fff7fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;padding:22px 14px 45px}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.5;cursor:not-allowed}.app{max-width:760px;margin:auto}
+.top{text-align:center;margin:8px 0 20px}.logo{display:inline-grid;place-items:center;width:66px;height:66px;border-radius:23px;background:linear-gradient(145deg,#ff9fbd,#e96b9c);box-shadow:0 12px 30px #ed8eae66;font-size:32px;transform:rotate(-6deg)}h1{font-size:clamp(28px,7vw,42px);margin:12px 0 5px;letter-spacing:-1.5px}.sub{color:var(--muted);font-size:14px;margin:0}
+.card{background:#ffffffdf;border:1px solid #f6dce7;border-radius:23px;padding:19px;margin:13px 0;box-shadow:0 12px 34px #9c527310;backdrop-filter:blur(12px)}
+h2{font-size:18px;margin:0 0 13px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:750;margin:0 0 6px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffafd;color:var(--ink);outline:none}input:focus,textarea:focus{border-color:#f28bb0;box-shadow:0 0 0 3px #ffb4ce35}textarea{resize:vertical;min-height:82px}
+.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{padding:12px 16px;border-radius:13px;background:linear-gradient(135deg,#ff8fb2,#e85f91);color:white;font-weight:800;box-shadow:0 7px 15px #ed7ba333}.btn.secondary{background:#f8e8ef;color:#8f536d;box-shadow:none}.btn.ghost{background:white;color:#a65d7a;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0f0;color:#c85a69;box-shadow:none}.btn.full{width:100%;margin-top:10px}.tiny{padding:8px 11px;font-size:12px}
+.status{padding:10px 12px;border-radius:12px;background:#fff2f6;color:#a35d79;font-size:12px;margin-top:10px;overflow-wrap:anywhere}.status.good{background:#effaf3;color:#43815c}.status.bad{background:#fff0f0;color:#b64d60}
+.hidden{display:none!important}.profile{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.id{font-size:11px;color:#a45e7a;background:#fff0f5;border-radius:99px;padding:7px 10px}.pill{font-size:11px;background:#f8eaf1;padding:7px 10px;border-radius:99px;color:#9a617a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{flex:1;min-width:120px}.player-list{display:grid;gap:8px}.player-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fffafd}.player-item .who{min-width:0}.player-item strong{display:block;overflow-wrap:anywhere}.player-item small{color:var(--muted)}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.page-count{font-size:12px;color:var(--muted);font-weight:800}
+.question-card{border:1px dashed #f0b6cc;border-radius:17px;padding:14px;background:#fff8fb;margin:12px 0}.option-edit{display:flex;gap:7px;margin-top:8px}.option-edit input{flex:1}.option-edit button{flex:0 0 auto}
+.choice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:13px;border-radius:14px;margin:8px 0;color:var(--ink);font-weight:700}.choice:active{transform:scale(.99)}.choice.selected{border-color:#ec78a1;background:#fff0f6}.choice.correct{border-color:#70c69a;background:#f0fff6}.choice.wrong{border-color:#e58a8a;background:#fff2f2}
+.progress{height:7px;background:#f6e4ec;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff9dbc,#c39be8);width:0;transition:width .2s}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:18px}.stamp{font-size:42px;text-align:center}.score{text-align:center;font-size:44px;font-weight:900;color:#e75e91}.answer-line{font-size:13px;padding:10px;border-radius:12px;background:#fff7fa;margin:7px 0}.foot{text-align:center;color:#b18b9c;font-size:11px;margin:22px 0}
+.float{position:fixed;pointer-events:none;opacity:.45;font-size:24px;animation:float 7s ease-in-out infinite}.f1{top:9%;left:5%}.f2{top:24%;right:5%;animation-delay:1s}.f3{bottom:12%;left:7%;animation-delay:2s}@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}
+@media(min-width:650px){body{padding-top:30px}.card{padding:23px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<div class="float f1">♡</div><div class="float f2">💗</div><div class="float f3">🧸</div>
+<main class="app">
+<header class="top"><div class="logo">💌</div><h1>Love Letter</h1><p class="sub">A little game, made with a lot of feelings ♡</p></header>
+
+<section id="login" class="card">
+<h2>🧸 Buat akun pemain</h2>
+<p class="sub">Nama bisa diganti kapan saja. ID dibuat otomatis dan tidak bisa diedit.</p>
+<div class="field"><label>Nama pemain</label><input id="nameInput" maxlength="18" placeholder="Nama kamu..."></div>
+<div class="field"><label>ID pemain · otomatis</label><input id="idInput" readonly></div>
+<button id="loginBtn" class="btn full">Simpan & masuk ♡</button><div id="loginStatus" class="status">Menghubungkan database...</div>
+</section>
+
+<section id="home" class="hidden">
+<section class="card profile"><div><strong id="hello">Hai!</strong><div class="id">ID: <span id="myId"></span></div></div><button id="editName" class="btn ghost tiny">Edit nama</button></section>
+<div class="tabs"><button class="btn" id="createTab">✍️ Buat surat</button><button class="btn secondary" id="inboxTab">📬 Surat masuk <span id="inboxCount"></span></button><button class="btn secondary" id="sentTab">💌 Surat terkirim</button></div>
+
+<section id="createView" class="card">
+<h2>💗 Buat permainan surat</h2>
+<div class="field"><label>Title / judul surat</label><input id="letterTitle" maxlength="70" placeholder="Contoh: Seberapa kenal kamu denganku?"></div>
+<div class="field"><label>Pesan pembuka (opsional)</label><textarea id="letterIntro" maxlength="300" placeholder="Aku punya beberapa pertanyaan kecil untukmu..."></textarea></div>
+<div class="page-head"><h2 style="margin:0">Pertanyaan</h2><span id="pageCount" class="page-count">1 / 10 halaman</span></div>
+<div id="editorPages"></div>
+<div class="row"><button id="addPage" class="btn secondary">＋ Halaman berikutnya</button><button id="removePage" class="btn danger tiny">Hapus halaman</button></div>
+<div class="field"><label>Kirim permainan kepada pemain</label><input id="playerSearch" placeholder="Cari nama pemain..."></div>
+<div id="playersList" class="player-list"><div class="empty">Memuat daftar pemain...</div></div>
+<div id="createStatus" class="status">Pilih satu pemain untuk mengirim surat.</div>
+</section>
+
+<section id="inboxView" class="card hidden"><h2>📬 Surat untukmu</h2><div id="inboxList" class="player-list"></div></section>
+<section id="sentView" class="card hidden"><h2>💌 Surat yang kamu kirim</h2><div id="sentList" class="player-list"></div></section>
+</section>
+
+<section id="playView" class="card hidden">
+<div class="page-head"><span class="pill">💌 Surat rahasia</span><span id="playCounter" class="page-count">1 / 1</span></div>
+<h2 id="playTitle" style="margin-top:12px"></h2><p id="playIntro" class="sub"></p>
+<div class="progress"><span id="playProgress"></span></div>
+<div id="playQuestion" class="question-card"></div>
+<div id="playChoices"></div>
+<div id="playStatus" class="status">Pilih jawaban yang menurutmu benar.</div>
+<button id="nextQuestion" class="btn full" disabled>Berikutnya →</button>
+<button id="backHome" class="btn ghost full">Kembali ke beranda</button>
+</section>
+
+<section id="resultsView" class="card hidden"><h2>💌 Siapa yang berhasil menjawab?</h2><div id="resultsContent"></div><button id="resultsHome" class="btn ghost full">Kembali ke beranda</button></section>
+
+<section id="resultView" class="card hidden">
+<div class="stamp">💝</div><h2 style="text-align:center">Permainan selesai!</h2><div id="finalScore" class="score">0/0</div><p id="resultMessage" class="sub" style="text-align:center"></p><button id="resultHome" class="btn full">Kembali ke beranda</button>
+</section>
+<footer class="foot">Made with ♡ · Love Letter Game</footer>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const CFG={apiKey:"AIzaSyAzCSceJqLY3o9xOqYLp1A9JZIhBtWS0Aw",authDomain:"lovegane-826b2.firebaseapp.com",databaseURL:"https://lovegane-826b2-default-rtdb.firebaseio.com",projectId:"lovegane-826b2",storageBucket:"lovegane-826b2.firebasestorage.app",messagingSenderId:"159549645195",appId:"1:159549645195:web:8134d40004814452054f8e"};
+let db,auth,me=null,meName='',pages=[],selectedPlayer=null,activeLetter=null,answers=[],current=0,locked=false,playersCache={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const makeId=()=> 'LL-'+Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>('0'+(x%36).toString(36)).slice(-1)).join('').toUpperCase();
+function status(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='status '+type}
+function show(id){['login','home','playView','resultView','resultsView'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function makePage(){return {question:'',options:['','',''],correct:0}}
+function drawEditor(){
+ $('pageCount').textContent=pages.length+' / 10 halaman';$('editorPages').innerHTML='';
+ pages.forEach((p,i)=>{const box=document.createElement('div');box.className='question-card';box.innerHTML=`<div class="page-head"><strong>Halaman ${i+1}</strong><span class="page-count">Pilih jawaban benar ✓</span></div><div class="field"><label>Pertanyaan</label><textarea data-q="${i}" maxlength="180" placeholder="Apa makanan yang aku sukai?">${esc(p.question)}</textarea></div><div class="field"><label>Pilihan jawaban (maksimal 3)</label>${p.options.map((o,j)=>`<div class="option-edit"><input data-o="${i}-${j}" maxlength="60" placeholder="Pilihan ${j+1}" value="${esc(o)}"><button class="btn ${p.correct===j?'':'ghost'} tiny" data-correct="${i}-${j}" title="Tandai jawaban benar">${p.correct===j?'✓':'○'}</button>${p.options.length>2?`<button class="btn danger tiny" data-remove="${i}-${j}" title="Hapus pilihan">×</button>`:''}</div>`).join('')}<button class="btn ghost tiny" data-addopt="${i}" ${p.options.length>=3?'disabled':''}>＋ Tambah pilihan</button></div></div>`;$('editorPages').appendChild(box)});
+ $('editorPages').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>pages[+el.dataset.q].question=el.value);
+ $('editorPages').querySelectorAll('[data-o]').forEach(el=>el.oninput=()=>{const [i,j]=el.dataset.o.split('-').map(Number);pages[i].options[j]=el.value});
+ $('editorPages').querySelectorAll('[data-correct]').forEach(el=>el.onclick=()=>{const [i,j]=el.dataset.correct.split('-').map(Number);pages[i].correct=j;drawEditor()});
+ $('editorPages').querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{const [i,j]=el.dataset.remove.split('-').map(Number);pages[i].options.splice(j,1);if(pages[i].correct===j)pages[i].correct=0;else if(pages[i].correct>j)pages[i].correct--;drawEditor()});
+ $('editorPages').querySelectorAll('[data-addopt]').forEach(el=>el.onclick=()=>{pages[+el.dataset.addopt].options.push('');drawEditor()});
+}
+function nav(view){$('createView').classList.toggle('hidden',view!=='create');$('inboxView').classList.toggle('hidden',view!=='inbox');$('sentView').classList.toggle('hidden',view!=='sent');['createTab','inboxTab','sentTab'].forEach((id,i)=>$(id).className='btn '+(['create','inbox','sent'][i]===view?'':'secondary'))}
+async function enter(id,name){
+ const snap=await db.ref('players/'+id).once('value');const old=snap.val();
+ if(old&&old.id!==id)throw Error('ID pemain tidak cocok.');
+ me=id;meName=name;
+ await db.ref('players/'+id).update({id,name,updatedAt:Date.now(),createdAt:old?.createdAt||Date.now()});
+ localStorage.setItem('love_letter_account_v1',JSON.stringify({id,name}));
+ $('hello').textContent='Hai, '+name+' ♡';$('myId').textContent=id;show('home');nav('create');
+ listenPlayers();listenInbox();listenSent();
+}
+function listenPlayers(){db.ref('players').on('value',s=>{playersCache=s.val()||{};renderPlayers()})}
+function renderPlayers(){
+ const q=$('playerSearch').value.toLowerCase();const list=Object.entries(playersCache).filter(([id,p])=>id!==me&&(p.name||'').toLowerCase().includes(q));
+ $('playersList').innerHTML=list.length?list.map(([id,p])=>`<div class="player-item"><div class="who"><strong>${esc(p.name||'Pemain')}</strong><small>ID: ${esc(id)}</small></div><button class="btn tiny" data-sendto="${esc(id)}">Kirim 💌</button></div>`).join(''):'<div class="empty">Belum ada pemain lain. Bagikan game ini agar temanmu bergabung ♡</div>';
+ $('playersList').querySelectorAll('[data-sendto]').forEach(b=>b.onclick=()=>sendLetter(b.dataset.sendto));
+}
+async function sendLetter(to){
+ try{
+ const title=$('letterTitle').value.trim();if(!title)throw Error('Isi judul surat terlebih dahulu.');
+ if(!pages.length)throw Error('Tambahkan minimal satu pertanyaan.');
+ const clean=pages.map((p,i)=>({question:p.question.trim(),options:p.options.map(x=>x.trim()).filter(Boolean),correct:p.correct}));
+ if(clean.some(p=>!p.question||p.options.length<2||p.options.length>3||p.correct>=p.options.length))throw Error('Setiap halaman perlu pertanyaan, 2–3 pilihan, dan satu jawaban benar.');
+ if(clean.some(p=>p.options.length!==pages[clean.indexOf(p)].options.length))throw Error('Semua pilihan jawaban harus diisi.');
+ const id=db.ref('letters').push().key;const target=playersCache[to];if(!target)throw Error('Pemain tujuan tidak ditemukan.');
+ const payload={id,from:me,fromName:meName,to,toName:target.name||'Pemain',title,intro:$('letterIntro').value.trim(),pages:clean,createdAt:Date.now(),status:'sent'};
+ await db.ref('letters/'+id).set(payload);
+ status('createStatus','Surat berhasil dikirim kepada '+target.name+'! 💗','good');
+ }catch(e){status('createStatus',e.message,'bad')}
+}
+function listenInbox(){db.ref('letters').orderByChild('to').equalTo(me).on('value',s=>{const a=[];s.forEach(x=>a.push(x.val()));a.sort((x,y)=>y.createdAt-x.createdAt);$('inboxCount').textContent=a.length?'('+a.length+')':'';$('inboxList').innerHTML=a.length?a.map(l=>`<div class="player-item"><div class="who"><strong>${esc(l.title)}</strong><small>Dari: ${esc(l.fromName)} · ${new Date(l.createdAt).toLocaleDateString('id-ID')}</small></div><button class="btn tiny" data-play="${esc(l.id)}">Mainkan</button></div>`).join(''):'<div class="empty">Belum ada surat untukmu. Nanti kalau ada yang mengirim, muncul di sini 💌</div>';$('inboxList').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>startPlay(a.find(x=>x.id===b.dataset.play)))})}
+function listenSent(){db.ref('letters').orderByChild('from').equalTo(me).on('value',s=>{const a=[];s.forEach(x=>a.push(x.val()));a.sort((x,y)=>y.createdAt-x.createdAt);$('sentList').innerHTML=a.length?a.map(l=>`<div class="player-item"><div class="who"><strong>${esc(l.title)}</strong><small>Kepada: ${esc(l.toName)}</small></div><button class="btn ghost tiny" data-results="${esc(l.id)}">Lihat hasil 💌</button></div>`).join(''):'<div class="empty">Kamu belum mengirim surat.</div>';$('sentList').querySelectorAll('[data-results]').forEach(b=>b.onclick=()=>showResults(b.dataset.results))})}
+function startPlay(l){activeLetter=l;answers=Array(l.pages.length).fill(null);current=0;locked=false;$('playTitle').textContent=l.title;$('playIntro').textContent=l.intro||'Jawab pertanyaan kecil ini, ya ♡';show('playView');renderQuestion()}
+function renderQuestion(){
+ const p=activeLetter.pages[current];locked=answers[current]!==null;$('playCounter').textContent=(current+1)+' / '+activeLetter.pages.length;$('playProgress').style.width=((current+1)/activeLetter.pages.length*100)+'%';$('playQuestion').textContent=p.question;$('playChoices').innerHTML='';
+ p.options.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=o;if(locked){b.disabled=true;if(i===p.correct)b.classList.add('correct');else if(i===answers[current])b.classList.add('wrong')}b.onclick=()=>{if(locked)return;answers[current]=i;locked=true;renderQuestion();status('playStatus',i===p.correct?'Benar! Kamu mengenalnya dengan baik 💗':'Belum tepat, tetap lanjut ya ♡',i===p.correct?'good':'')};$('playChoices').appendChild(b)});
+ $('nextQuestion').disabled=!locked;$('nextQuestion').textContent=current===activeLetter.pages.length-1?'Lihat nilai ♡':'Berikutnya →';status('playStatus',locked?'Jawabanmu sudah tercatat.':'Pilih satu jawaban yang menurutmu benar.');
+}
+async function finishPlay(){
+ const correct=answers.reduce((n,a,i)=>n+(a===activeLetter.pages[i].correct?1:0),0);const total=activeLetter.pages.length;const attemptId=db.ref('attempts/'+activeLetter.id).push().key;
+ const detail=activeLetter.pages.map((p,i)=>({question:p.question,chosen:answers[i],chosenText:p.options[answers[i]],correct:p.correct,correctText:p.options[p.correct],isCorrect:answers[i]===p.correct}));
+ await db.ref('attempts/'+activeLetter.id+'/'+attemptId).set({attemptId,letterId:activeLetter.id,from:me,fromName:meName,to:activeLetter.from,score:correct,total,answers:detail,completedAt:Date.now()});
+ $('finalScore').textContent=correct+' / '+total;$('resultMessage').textContent=correct===total?'Sempurna! Kamu menjawab semuanya dengan benar. 💞':correct>=Math.ceil(total/2)?'Wah, kamu cukup mengenalnya! 💗':'Terima kasih sudah memainkan surat ini. Setiap jawaban punya cerita ♡';show('resultView');
+}
+async function showResults(letterId){
+ const snap=await db.ref('attempts/'+letterId).once('value');const all=snap.val()||{};const rows=Object.values(all).sort((a,b)=>b.completedAt-a.completedAt);
+ const letterSnap=await db.ref('letters/'+letterId).once('value');const l=letterSnap.val();if(!l)return;
+ let html=`<div class="question-card"><strong>${esc(l.title)}</strong><div class="sub">Dikirim kepada: ${esc(l.toName)}</div></div>`;
+ html+=rows.length?rows.map(r=>`<div class="question-card"><div class="page-head"><strong>👤 ${esc(r.fromName)}</strong><span class="pill">${r.score}/${r.total} benar</span></div>${r.answers.map((a,i)=>`<div class="answer-line"><strong>${i+1}. ${esc(a.question)}</strong><div>Jawaban: ${esc(a.chosenText||'Tidak dijawab')} ${a.isCorrect?'✔️':'❌'}</div>${!a.isCorrect?`<div>Yang benar: ${esc(a.correctText)}</div>`:''}</div>`).join('')}<small class="sub">${new Date(r.completedAt).toLocaleString('id-ID')}</small></div>`).join(''):'<div class="empty">Belum ada pemain yang menyelesaikan permainan ini.</div>';
+ $('resultsContent').innerHTML=html;show('resultsView');
+}
+$('loginBtn').onclick=async()=>{const n=$('nameInput').value.trim(),id=$('idInput').value;if(n.length<2)return status('loginStatus','Nama minimal 2 karakter.','bad');$('loginBtn').disabled=true;try{await enter(id,n)}catch(e){status('loginStatus',e.message,'bad')}finally{$('loginBtn').disabled=false}};
+$('editName').onclick=async()=>{const n=prompt('Masukkan nama baru:',meName);if(!n||n.trim().length<2)return;meName=n.trim().slice(0,18);await db.ref('players/'+me).update({name:meName});$('hello').textContent='Hai, '+meName+' ♡';localStorage.setItem('love_letter_account_v1',JSON.stringify({id:me,name:meName}))};
+$('addPage').onclick=()=>{if(pages.length>=10)return status('createStatus','Maksimal 10 halaman.','bad');pages.push(makePage());drawEditor()};
+$('removePage').onclick=()=>{if(pages.length<=1)return status('createStatus','Minimal harus ada satu halaman.','bad');pages.pop();drawEditor()};
+$('playerSearch').oninput=renderPlayers;
+$('createTab').onclick=()=>nav('create');$('inboxTab').onclick=()=>nav('inbox');$('sentTab').onclick=()=>nav('sent');
+$('nextQuestion').onclick=async()=>{if(!locked)return;if(current<activeLetter.pages.length-1){current++;renderQuestion()}else{try{$('nextQuestion').disabled=true;await finishPlay()}catch(e){status('playStatus','Gagal menyimpan hasil: '+e.message,'bad');$('nextQuestion').disabled=false}}};
+$('backHome').onclick=$('resultHome').onclick=$('resultsHome').onclick=()=>{show('home');nav('inbox')};
+(async()=>{
+ try{if(!window.firebase)throw Error('Firebase SDK gagal dimuat. Periksa internet.');firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.database();await auth.signInAnonymously();$('idInput').value=makeId();pages=[makePage()];drawEditor();status('loginStatus','Database siap! Masukkan nama dan mulai.','good');
+ const saved=JSON.parse(localStorage.getItem('love_letter_account_v1')||'null');if(saved?.id&&saved?.name){$('idInput').value=saved.id;$('nameInput').value=saved.name;await enter(saved.id,saved.name)}
+ }catch(e){status('loginStatus','Gagal menghubungkan Firebase: '+e.message,'bad');$('loginBtn').disabled=true}
+})();
+})();
+</script>
+</body></html>
